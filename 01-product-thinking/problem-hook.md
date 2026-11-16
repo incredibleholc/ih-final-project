@@ -1,4 +1,4 @@
-# Problem Hook & Value Proposition: [StreamLine / RouteLogic / your initiative]
+# Problem Hook & Value Proposition: StreamLine Spotlight
 
 > **Module 1 · ★ Deliverable 1.** Repo file `01-product-thinking/problem-hook.md` — part of your submission.
 > Do the lab in the **Module 1 · Exercise 2 Guide** (linked from the Module 1 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
@@ -6,33 +6,33 @@
 
 ## 1. Chosen scenario
 
-**Path:** _StreamLine Spotlight (B2C) · RouteLogic Velocity (B2B) · my own initiative_
+**Path:** StreamLine Spotlight (B2C)
 
-_One line on why you picked it._
+The library is a unique asset, and curation can turn it from a source of overwhelm into a competitive advantage.
 
 ## 2. The strategic crisis
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will…
+> If we do nothing for 12 months, the company will keep losing its most engaged subscribers to curated rivals, who will capture share before our loyal viewers are gone.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to…
+> The user is currently forced to leave our app and hunt for recommendations on Letterboxd, Reddit and critic lists, then check availability elsewhere, because they can't find anything worth watching in our massive library.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must solve [business risk] by addressing [user pain]…
+> We must stop subscriber churn among our most engaged users because they can't find anything worth watching in our massive library, forcing them to leave for competitors that curate for them.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> For **[who]**, we will **[value]** because **[urgent why]**.
+> For **film enthusiasts who are overwhelmed by choice and don't trust our library presentation**, we will **deliver StreamLine Spotlight, a human-curated cinema space with expert picks, themed collections and context for why each film matters** because **churn is rising, curated rivals are capturing share, and our library is a unique asset that curation can turn into an advantage before the loyal viewers are gone**.
 
 ## 6. Cold-read self-review
 
