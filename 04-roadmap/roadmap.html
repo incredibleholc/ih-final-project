@@ -8,14 +8,12 @@
   :root {
     --bg: #f7f7f5; --surface: #ffffff; --text: #1a1a1a; --muted: #4a4a4a;
     --border: #d4d4d0; --accent: #1f5fa8;
-    --core: #1f5fa8; --adjacent: #7a4a00; --explore: #6b2d8a;
     --chip-core-bg: #dbe8f7; --chip-adj-bg: #f5e6cc; --chip-exp-bg: #ead8f2;
-    --lane-now: #1d6b3a; --lane-next: #8a5a00; --lane-later: #4a4a4a;
+    --lane-now: #1d6b3a; --lane-next: #7a4a00; --lane-later: #4a4a4a;
   }
   [data-theme="dark"] {
     --bg: #121316; --surface: #1c1e22; --text: #f2f2f2; --muted: #c4c4c4;
     --border: #3a3d44; --accent: #8fb8ea;
-    --core: #8fb8ea; --adjacent: #f0c27a; --explore: #d6a8ea;
     --chip-core-bg: #22364f; --chip-adj-bg: #4a3816; --chip-exp-bg: #3c2448;
     --lane-now: #7fd39b; --lane-next: #f0c27a; --lane-later: #c4c4c4;
   }
@@ -36,14 +34,13 @@
   .lane.later h2 { color: var(--lane-later); }
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
   .card:hover { border-color: var(--accent); }
-  .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .card-id { font-weight: 700; font-size: 13px; color: var(--muted); }
   .card-title { font-weight: 600; margin: 4px 0 6px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
   .chip { border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
-  .chip.core { background: var(--chip-core-bg); color: var(--text); }
-  .chip.adjacent { background: var(--chip-adj-bg); color: var(--text); }
-  .chip.explore { background: var(--chip-exp-bg); color: var(--text); }
+  .chip.core { background: var(--chip-core-bg); }
+  .chip.adjacent { background: var(--chip-adj-bg); }
+  .chip.explore { background: var(--chip-exp-bg); }
   .detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
   .card.open .detail { display: block; }
   .detail .label { color: var(--text); font-weight: 600; }
@@ -60,12 +57,12 @@
 <header>
   <div>
     <h1>StreamLine Spotlight · Now / Next / Later</h1>
-    <div class="meta">Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: content searched then played (target +45%) · Guardrail: daily active users. Click any card for rationale and details.</div>
+    <div class="meta">Scenario A backlog (A1–A10) · Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: content searched then played (target +45%) · Guardrail: daily active users. Click any card for rationale and details.</div>
   </div>
   <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark theme</button>
 </header>
 <main>
-  <div class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100 / 0 / 0 (both items Core). Full backlog: 82 / 9 / 9.</div>
+  <div class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100 / 0 / 0 (both items Core). Full backlog: 50 / 40 / 10.</div>
   <div class="lanes" id="lanes"></div>
   <section class="cut">
     <h2>Cut list</h2>
@@ -77,76 +74,56 @@
 </main>
 <script>
 const ITEMS = [
-  { id: "SL2a", title: "Mood collections v1", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
-    what: "6 curator-built collections on Spotlight home for Casual Browsers (e.g., \"Friday night, under 90 min\").",
-    shipDone: "Ships: all 6 live by week 8. Done when: content searched then played is reported per collection.",
-    rationale: "Replaces near-identical rows with curated choice, the core of the M1 value proposition.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL1", title: "Spotlight Picks row", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
-    what: "10 hand-picked films a week with a curator note, on home.",
-    shipDone: "Ships: row live for the casual-browser segment by week 4. Done when: click-to-play rate is tracked.",
-    rationale: "Answers the Friday-night scroll directly; the fastest path to more search-then-play.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL2", title: "Mood collections full rollout", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "next",
-    what: "All collections, all markets, curator-set ordering.",
-    scope: "Starts once SL2a shows the primary metric moving.",
-    rationale: "Scales SL2a once v1 proves the primary metric moves.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL3", title: "Curator notes on title pages", value: 4, effort: 1, quadrant: "Quick Win", bucket: "core", lane: "next",
-    what: "\"Why this film matters\" context on each title.",
-    scope: "About 50 curator notes a week, attached to titles in the collections.",
-    rationale: "Adds the context the M2 persona currently goes to Reddit and critic newsletters for.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL5", title: "Remove duplicate titles", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "next",
-    what: "Dedupe rule across all recommendation rows.",
-    scope: "One dedupe rule applied across all recommendation rows.",
-    rationale: "Duplicates are a named source of the scroll fatigue in the M2 pain statement.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL4", title: "Mood and occasion search filters", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "later",
-    what: "Filters by mood and occasion in search.",
-    outcome: "Outcome: fewer abandoned searches.",
-    source: "Source: M2 persona's 20–30 minute search-and-give-up pattern.",
-    rationale: "Strong for search-then-play, but large and overlaps SL2; sequence after collections.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL7", title: "Onboarding taste quiz", value: 3, effort: 3, quadrant: "Time Sinker", bucket: "core", lane: "later",
-    what: "Short taste quiz during onboarding.",
-    outcome: "Outcome: better Month 0→1 retention.",
-    source: "Source: M3 retention data showing the Mo. 0→1 drop.",
-    rationale: "Targets the Mo. 0→1 drop, but the effort is high for a low-confidence lift.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL8", title: "Curator picks email digest", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
-    what: "Weekly email of curator picks.",
+  { id: "A1", title: "Spotlight Curated Rail", value: 5, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
+    what: "Hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment.",
+    shipDone: "Ships: rail live by week 4. Done when: content searched then played is tracked against the rail.",
+    rationale: "Directly answers the algorithmic-rows pain in the M2 moment of misery; cheapest route to more search-then-play." },
+  { id: "A4", title: "Mood-Based Entry Point (v1)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
+    what: "Mood picker on login with 4 moods that filter the rail.",
+    shipDone: "Ships: picker live by week 8. Done when: mood selection is tracked and DAU is checked against the guardrail.",
+    rationale: "Narrows the 20–30 minute search to a mood, the decision the M2 persona gets stuck on." },
+  { id: "A4 full", title: "Mood-Based Entry Point (full rollout)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "next",
+    scope: "All moods, all markets, with mood filtering extended to search. Starts once v1 shows the primary metric moving.",
+    rationale: "Scales v1 once it proves the primary metric moves." },
+  { id: "A7", title: "Curator Profiles", value: 4, effort: 3, quadrant: "Major Project", bucket: "adjacent", lane: "next",
+    scope: "Follow up to 10 editorial curators, with their picks shown on the rail.",
+    rationale: "Extends curation to a new surface; the M2 interview shows curator trust is what engaged users want." },
+  { id: "A2", title: "\"Why You'll Love This\" label", value: 3, effort: 2, quadrant: "Fill-In", bucket: "core", lane: "later",
+    outcome: "Outcome: lower decision paralysis on title pages.",
+    source: "Source: M2 UXR (decision paralysis).",
+    rationale: "AI reasons cut against the human-curation trust in the AI synthesis; hold until A1 shows whether curation alone moves the metric." },
+  { id: "A3", title: "Hidden Gem Badge", value: 3, effort: 1, quadrant: "Fill-In", bucket: "core", lane: "later",
+    outcome: "Outcome: more discovery of under-watched titles.",
+    source: "Source: M3 data (low-viewcount, high-quality titles).",
+    rationale: "Cheap, but a badge doesn't change the Friday-night decision on its own." },
+  { id: "A6", title: "Spotlight Digest Email", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
     outcome: "Outcome: recovered lapsed subscribers.",
-    source: "Source: AI synthesis, where a lapsed subscriber cancelled to follow a competitor's hand-picked emails.",
-    rationale: "Extends curation to a new channel; a distraction until on-platform picks prove out.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" },
-  { id: "SL10", title: "Festival and critic list import", value: 4, effort: 4, quadrant: "Major Project", bucket: "explore", lane: "later",
-    what: "Import festival and critic \"best of\" lists into Spotlight.",
-    outcome: "Outcome: a test of whether festival and critic lists drive new play sessions.",
-    source: "Source: M2 workaround list (critic newsletters, \"best of\" lists, r/TrueFilm).",
-    rationale: "Taps the critic and festival workaround users already use; unproven, so kept out of this cycle.",
-    metric: "../03-analytics/hypothesis-and-metrics.md" }
+    source: "Source: M3 retention.",
+    rationale: "Targets the retention data, but it's a new channel and a distraction this cycle." }
 ];
 const CUT = [
-  { id: "SL6", feature: "Watchlist and resume-position sync fix", reason: "Real defect, but a platform fix that doesn't address Casual Browser discovery this cycle. Hand to the platform team." },
-  { id: "SL9", feature: "\"Trending Now\" row", reason: "Popularity-driven browsing is the pattern causing the problem. It has no strategic answer." }
+  { id: "A5", feature: "Personalized Spotlight Queue", reason: "Repeats the algorithmic lists users distrust, at the highest effort in the backlog." },
+  { id: "A8", feature: "Watch Party (Spotlight)", reason: "Sales-origin, with no link to the churn or discovery problem this cycle." },
+  { id: "A9", feature: "Advanced Filter Engine", reason: "Engineering-origin. Filters don't solve the curation gap this cycle." },
+  { id: "A10", feature: "Offline Download", reason: "Sales-origin. It doesn't help a viewer find something to watch." }
 ];
 const LANES = [
   { key: "now", label: "Now" }, { key: "next", label: "Next" }, { key: "later", label: "Later" }
 ];
 const BUCKET_LABEL = { core: "70 Core", adjacent: "20 Adjacent", explore: "10 Explore" };
+const METRIC_HREF = "../03-analytics/hypothesis-and-metrics.md";
 
 function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
 function cardHTML(it, lane) {
-  const detailLines = [];
-  if (lane === "now") detailLines.push(`<div><span class="label">What ships:</span> ${esc(it.what)}</div><div>${esc(it.shipDone)}</div>`);
-  else if (lane === "next") detailLines.push(`<div><span class="label">Scope:</span> ${esc(it.scope)}</div>`);
-  else detailLines.push(`<div>${esc(it.outcome)}</div><div>${esc(it.source)}</div>`);
-  detailLines.push(`<div><span class="label">Rationale:</span> ${esc(it.rationale)}</div>`);
-  detailLines.push(`<div><span class="label">Metric:</span> <a href="${it.metric}">Hypothesis &amp; success metrics</a></div>`);
+  const lines = [];
+  if (lane === "now") lines.push(`<div><span class="label">What ships:</span> ${esc(it.what)}</div><div>${esc(it.shipDone)}</div>`);
+  else if (lane === "next") lines.push(`<div><span class="label">Scope:</span> ${esc(it.scope)}</div>`);
+  else lines.push(`<div>${esc(it.outcome)}</div><div>${esc(it.source)}</div>`);
+  lines.push(`<div><span class="label">Rationale:</span> ${esc(it.rationale)}</div>`);
+  lines.push(`<div><span class="label">Metric:</span> <a href="${METRIC_HREF}">Hypothesis &amp; success metrics</a></div>`);
   return `<article class="card" tabindex="0" role="button" aria-expanded="false">
-    <div class="card-head"><span class="card-id">${esc(it.id)}</span></div>
+    <div class="card-id">${esc(it.id)}</div>
     <div class="card-title">${esc(it.title)}</div>
     <div class="chips">
       <span class="chip">Value ${it.value}</span>
@@ -154,13 +131,12 @@ function cardHTML(it, lane) {
       <span class="chip">${esc(it.quadrant)}</span>
       <span class="chip ${it.bucket}">${BUCKET_LABEL[it.bucket]}</span>
     </div>
-    <div class="detail">${detailLines.join("")}</div>
+    <div class="detail">${lines.join("")}</div>
   </article>`;
 }
 
 function render() {
-  const lanesEl = document.getElementById("lanes");
-  lanesEl.innerHTML = LANES.map(l => {
+  document.getElementById("lanes").innerHTML = LANES.map(l => {
     const items = ITEMS.filter(i => i.lane === l.key);
     const body = items.length ? items.map(i => cardHTML(i, l.key)).join("") : `<p class="empty">Nothing in this lane.</p>`;
     return `<section class="lane ${l.key}"><h2>${l.label}</h2>${body}</section>`;

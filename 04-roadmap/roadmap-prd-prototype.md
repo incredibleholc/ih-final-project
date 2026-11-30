@@ -6,60 +6,55 @@
 
 ## Roadmap
 
-**Scope:** StreamLine Spotlight · 6 engineers · 2-month cycle. **Persona:** Engaged Casual Browsers. **Primary metric:** content searched then played (target +45%). **Guardrail:** daily active users.
-
-**Backlog source:** The Lab 1 A1–A10 table is not in this repo, so the 11 rows below are my own proposed items, drawn from the AI synthesis, competitive analysis and strategic map. Replace them with the official table if you have it.
+**Scope:** StreamLine Spotlight · Scenario A backlog (A1–A10) · 6 engineers · 2-month cycle. **Persona:** Engaged Casual Browsers. **Primary metric:** content searched then played (target +45%). **Guardrail:** daily active users.
 
 ### Scoring
 
 | ID | Feature | Value (1–5) | Effort (1–5) | Quadrant | Bucket | Lane | Rationale |
 |---|---|---|---|---|---|---|---|
-| SL1 | Spotlight Picks row: 10 hand-picked films a week with a curator note, on home | 4 | 2 | Quick Win | 70 Core | Now | Answers the Friday-night scroll directly; the fastest path to more "search then play" for casual browsers |
-| SL2a | Mood collections v1: 6 curator-built collections (e.g., "Friday night, under 90 min") | 5 | 3 | Major Project | 70 Core | Now | Replaces near-identical rows with curated choice, the core of the M1 value proposition |
-| SL2 | Mood collections full rollout: all collections, all markets, curator-ordered | 5 | 4 | Major Project | 70 Core | Next | Scales SL2a once v1 proves the primary metric moves |
-| SL3 | Curator notes on title pages: "why this film matters" | 4 | 1 | Quick Win | 70 Core | Next | Adds the context the M2 persona goes to Reddit and critic newsletters for |
-| SL4 | Mood and occasion search filters | 5 | 4 | Major Project | 70 Core | Later | Strong for search-then-play, but large and overlaps SL2; sequence after collections |
-| SL5 | Remove duplicate titles from recommendation rows | 4 | 2 | Quick Win | 70 Core | Next | Duplicates are a named source of the scroll fatigue in the M2 pain statement |
-| SL6 | Watchlist and resume-position sync fix | 3 | 4 | Time Sinker | 70 Core | Cut | Real defect, but it serves cross-device continuity, not the Casual Browser discovery problem this cycle |
-| SL7 | Onboarding taste quiz | 3 | 3 | Time Sinker | 70 Core | Later | Targets the Mo. 0→1 drop, but the effort is high for a low-confidence lift |
-| SL8 | Curator picks email digest | 3 | 2 | Fill-In | 20 Adjacent | Later | Extends curation to a new channel; a distraction until the on-platform picks prove out |
-| SL9 | "Trending Now" row | 1 | 1 | Fill-In | 70 Core | Cut | Popularity-driven, the same browsing pattern that causes the problem; no strategic answer |
-| SL10 | Festival and critic list import (Explore bet) | 4 | 4 | Major Project | 10 Explore | Later | Taps the critic and festival workaround users already use; unproven, so kept out of this cycle |
+| A1 | Spotlight Curated Rail: hand-picked homepage rail that bypasses the algorithm | 5 | 2 | Quick Win | 70 Core | Now | Directly answers the algorithmic-rows pain in the M2 moment of misery; cheapest route to more search-then-play |
+| A4 | Mood-Based Entry Point: pick a mood on login to filter the rail | 5 | 3 | Major Project | 70 Core | Now (v1), Next (full) | Narrows the 20–30 minute search to a mood, the decision the M2 persona gets stuck on |
+| A7 | Curator Profiles: follow editorial curators' taste | 4 | 3 | Major Project | 20 Adjacent | Next | Extends curation to a new surface; the M2 interview shows curator trust is what engaged users want |
+| A2 | "Why You'll Love This" label: AI reason a title matches taste | 3 | 2 | Fill-In | 70 Core | Later | Reduces decision paralysis, but AI reasons cut against the human-curation trust in the AI synthesis; hold until A1 shows whether curation alone moves the metric |
+| A3 | Hidden Gem Badge on high-quality, low-viewcount titles | 3 | 1 | Fill-In | 70 Core | Later | Cheap, but a badge doesn't change the Friday-night decision on its own |
+| A6 | Spotlight Digest Email: weekly email with 3 personalised picks | 3 | 2 | Fill-In | 20 Adjacent | Later | Targets the retention data, but it's a new channel and a distraction this cycle |
+| A5 | Personalized Spotlight Queue: AI "Your Spotlight" list per taste profile | 3 | 5 | Time Sinker | 10 Explore | Cut | Repeats the algorithmic lists users distrust, at the highest effort in the backlog |
+| A9 | Advanced Filter Engine: filter by decade, language, runtime | 3 | 3 | Time Sinker | 70 Core | Cut | Engineering-origin; filters don't solve the curation gap, and search already exists |
+| A8 | Watch Party (Spotlight): synchronised group viewing with chat | 1 | 5 | Time Sinker | 20 Adjacent | Cut | Sales-origin; no link to the churn or discovery problem |
+| A10 | Offline Download: download Spotlight titles for offline viewing | 1 | 4 | Time Sinker | 20 Adjacent | Cut | Sales-origin; doesn't address finding a film to watch |
 
 ### Now
 
-Capacity: 6 engineers over 2 months. One major project (v1 slice) plus one quick win.
+Capacity: 6 engineers over 2 months. One major project (v1 slice) plus one quick win. No Explore item scores Value 4 or 5, so the second slot stays with the quick win.
 
-- **SL2a Mood collections v1 (Core, major project v1).** Ships 6 curator-built collections on Spotlight home for Casual Browsers. **Done when:** all 6 are live by week 8 and content searched then played is reported per collection.
-- **SL1 Spotlight Picks row (Core, quick win).** Ships a 10-film weekly curator row on home. **Done when:** the row is live for the casual-browser segment by week 4 and its click-to-play rate is tracked.
-
-**Explore slot:** not used. SL10 is high impact (Value 4) but Effort 4, so it doesn't qualify as a quick win for the second slot.
+- **A1 Spotlight Curated Rail (Core, quick win).** Ships a hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment. **Done when:** the rail is live by week 4 and content searched then played is tracked against it.
+- **A4 Mood-Based Entry Point v1 (Core, major project v1).** Ships a mood picker on login with 4 moods that filter the rail. **Done when:** the picker is live by week 8, mood selection is tracked, and DAU is checked against the guardrail.
 
 ### Next
 
-- **SL2 Mood collections full rollout:** all collections in all markets, with curator-set ordering. Starts once SL2a shows the primary metric moving.
-- **SL3 Curator notes on title pages:** scope is about 50 curator notes a week, attached to titles in the collections.
-- **SL5 Duplicate-title fix:** scope is one dedupe rule applied across all recommendation rows.
+- **A4 Mood-Based Entry Point, full rollout:** all moods, all markets, with mood filtering extended to search. Starts once v1 shows the primary metric moving.
+- **A7 Curator Profiles:** scope is following up to 10 editorial curators, with their picks shown on the rail.
 
 ### Later
 
-- **SL4 Mood and occasion search filters.** Outcome: fewer abandoned searches. Source: M2 persona's 20–30 minute search-and-give-up pattern.
-- **SL7 Onboarding taste quiz.** Outcome: better Month 0→1 retention. Source: M3 retention data showing the Mo. 0→1 drop.
-- **SL8 Curator picks email digest.** Outcome: recovered lapsed subscribers. Source: AI synthesis, where a lapsed subscriber cancelled to follow a competitor's hand-picked emails.
-- **SL10 Festival and critic list import (Explore).** Outcome: a test of whether festival and critic lists drive new play sessions. Source: M2 workaround list (critic newsletters, "best of" lists, r/TrueFilm).
+- **A2 "Why You'll Love This" label.** Outcome: lower decision paralysis on title pages. Source: M2 UXR (decision paralysis).
+- **A3 Hidden Gem Badge.** Outcome: more discovery of under-watched titles. Source: M3 data (low-viewcount, high-quality titles).
+- **A6 Spotlight Digest Email.** Outcome: recovered lapsed subscribers. Source: M3 retention.
 
 ### Cut List
 
 | ID | Feature | Reason |
 |---|---|---|
-| SL6 | Watchlist and resume-position sync fix | Real defect, but a platform fix that doesn't address Casual Browser discovery this cycle. Hand to the platform team. |
-| SL9 | "Trending Now" row | Popularity-driven browsing is the pattern causing the problem. It has no strategic answer. |
+| A5 | Personalized Spotlight Queue | Repeats the algorithmic lists users distrust, at the highest effort in the backlog. |
+| A8 | Watch Party (Spotlight) | Sales-origin, with no link to the churn or discovery problem this cycle. |
+| A9 | Advanced Filter Engine | Engineering-origin. Filters don't solve the curation gap this cycle. |
+| A10 | Offline Download | Sales-origin. It doesn't help a viewer find something to watch. |
 
 ### Now lane mix (70 / 20 / 10)
 
 Now lane, actual: **100 / 0 / 0** (both items are Core). The 70/20/10 target isn't met within this lane: the Now slot is capped at one major project plus one quick win, and no Adjacent or Explore item qualifies for it.
 
-Full backlog (11 rows), for reference: **82 / 9 / 9** (9 Core, 1 Adjacent, 1 Explore).
+Full backlog (10 rows), for reference: **50 / 40 / 10** (5 Core, 4 Adjacent, 1 Explore).
 
 ## PRD snippets
 
