@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Now / Next / Later Roadmap</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1a1a1a; --muted: #4a4a4a;
+    --border: #d4d4d0; --accent: #1f5fa8;
+    --chip-core-bg: #dbe8f7; --chip-adj-bg: #f5e6cc; --chip-exp-bg: #ead8f2;
+    --lane-now: #1d6b3a; --lane-next: #7a4a00; --lane-later: #4a4a4a;
+  }
+  [data-theme="dark"] {
+    --bg: #121316; --surface: #1c1e22; --text: #f2f2f2; --muted: #c4c4c4;
+    --border: #3a3d44; --accent: #8fb8ea;
+    --chip-core-bg: #22364f; --chip-adj-bg: #4a3816; --chip-exp-bg: #3c2448;
+    --lane-now: #7fd39b; --lane-next: #f0c27a; --lane-later: #c4c4c4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 24px 32px 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; max-width: 760px; }
+  button.toggle { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button.toggle:focus-visible, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  main { padding: 8px 32px 40px; }
+  .mix { margin: 12px 0 24px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--muted); }
+  .mix strong { color: var(--text); }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .lane h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; }
+  .lane.now h2 { color: var(--lane-now); }
+  .lane.next h2 { color: var(--lane-next); }
+  .lane.later h2 { color: var(--lane-later); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
+  .card:hover { border-color: var(--accent); }
+  .card-id { font-weight: 700; font-size: 13px; color: var(--muted); }
+  .card-title { font-weight: 600; margin: 4px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .chip { border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .chip.core { background: var(--chip-core-bg); }
+  .chip.adjacent { background: var(--chip-adj-bg); }
+  .chip.explore { background: var(--chip-exp-bg); }
+  .detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .card.open .detail { display: block; }
+  .detail .label { color: var(--text); font-weight: 600; }
+  .detail a { color: var(--accent); }
+  .cut { margin-top: 32px; }
+  .cut h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .empty { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>StreamLine Spotlight · Now / Next / Later</h1>
+    <div class="meta">Scenario A backlog (A1–A10) · Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: content searched then played (target +45%) · Guardrail: daily active users. Click any card for rationale and details.</div>
+  </div>
+  <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark theme</button>
+</header>
+<main>
+  <div class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100 / 0 / 0 (both items Core). Full backlog: 50 / 40 / 10.</div>
+  <div class="lanes" id="lanes"></div>
+  <section class="cut">
+    <h2>Cut list</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Feature</th><th>Reason</th></tr></thead>
+      <tbody id="cutBody"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const ITEMS = [
+  { id: "A1", title: "Spotlight Curated Rail", value: 5, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
+    what: "Hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment.",
+    shipDone: "Ships: rail live by week 4. Done when: content searched then played is tracked against the rail.",
+    rationale: "Directly answers the algorithmic-rows pain in the M2 moment of misery; cheapest route to more search-then-play." },
+  { id: "A4", title: "Mood-Based Entry Point (v1)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
+    what: "Mood picker on login with 4 moods that filter the rail.",
+    shipDone: "Ships: picker live by week 8. Done when: mood selection is tracked and DAU is checked against the guardrail.",
+    rationale: "Narrows the 20–30 minute search to a mood, the decision the M2 persona gets stuck on." },
+  { id: "A4 full", title: "Mood-Based Entry Point (full rollout)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "next",
+    scope: "All moods, all markets, with mood filtering extended to search. Starts once v1 shows the primary metric moving.",
+    rationale: "Scales v1 once it proves the primary metric moves." },
+  { id: "A7", title: "Curator Profiles", value: 4, effort: 3, quadrant: "Major Project", bucket: "adjacent", lane: "next",
+    scope: "Follow up to 10 editorial curators, with their picks shown on the rail.",
+    rationale: "Extends curation to a new surface; the M2 interview shows curator trust is what engaged users want." },
+  { id: "A2", title: "\"Why You'll Love This\" label", value: 3, effort: 2, quadrant: "Fill-In", bucket: "core", lane: "later",
+    outcome: "Outcome: lower decision paralysis on title pages.",
+    source: "Source: M2 UXR (decision paralysis).",
+    rationale: "AI reasons cut against the human-curation trust in the AI synthesis; hold until A1 shows whether curation alone moves the metric." },
+  { id: "A3", title: "Hidden Gem Badge", value: 3, effort: 1, quadrant: "Fill-In", bucket: "core", lane: "later",
+    outcome: "Outcome: more discovery of under-watched titles.",
+    source: "Source: M3 data (low-viewcount, high-quality titles).",
+    rationale: "Cheap, but a badge doesn't change the Friday-night decision on its own." },
+  { id: "A6", title: "Spotlight Digest Email", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
+    outcome: "Outcome: recovered lapsed subscribers.",
+    source: "Source: M3 retention.",
+    rationale: "Targets the retention data, but it's a new channel and a distraction this cycle." }
+];
+const CUT = [
+  { id: "A5", feature: "Personalized Spotlight Queue", reason: "Repeats the algorithmic lists users distrust, at the highest effort in the backlog." },
+  { id: "A8", feature: "Watch Party (Spotlight)", reason: "Sales-origin, with no link to the churn or discovery problem this cycle." },
+  { id: "A9", feature: "Advanced Filter Engine", reason: "Engineering-origin. Filters don't solve the curation gap this cycle." },
+  { id: "A10", feature: "Offline Download", reason: "Sales-origin. It doesn't help a viewer find something to watch." }
+];
+const LANES = [
+  { key: "now", label: "Now" }, { key: "next", label: "Next" }, { key: "later", label: "Later" }
+];
+const BUCKET_LABEL = { core: "70 Core", adjacent: "20 Adjacent", explore: "10 Explore" };
+const METRIC_HREF = "../03-analytics/hypothesis-and-metrics.md";
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function cardHTML(it, lane) {
+  const lines = [];
+  if (lane === "now") lines.push(`<div><span class="label">What ships:</span> ${esc(it.what)}</div><div>${esc(it.shipDone)}</div>`);
+  else if (lane === "next") lines.push(`<div><span class="label">Scope:</span> ${esc(it.scope)}</div>`);
+  else lines.push(`<div>${esc(it.outcome)}</div><div>${esc(it.source)}</div>`);
+  lines.push(`<div><span class="label">Rationale:</span> ${esc(it.rationale)}</div>`);
+  lines.push(`<div><span class="label">Metric:</span> <a href="${METRIC_HREF}">Hypothesis &amp; success metrics</a></div>`);
+  return `<article class="card" tabindex="0" role="button" aria-expanded="false">
+    <div class="card-id">${esc(it.id)}</div>
+    <div class="card-title">${esc(it.title)}</div>
+    <div class="chips">
+      <span class="chip">Value ${it.value}</span>
+      <span class="chip">Effort ${it.effort}</span>
+      <span class="chip">${esc(it.quadrant)}</span>
+      <span class="chip ${it.bucket}">${BUCKET_LABEL[it.bucket]}</span>
+    </div>
+    <div class="detail">${lines.join("")}</div>
+  </article>`;
+}
+
+function render() {
+  document.getElementById("lanes").innerHTML = LANES.map(l => {
+    const items = ITEMS.filter(i => i.lane === l.key);
+    const body = items.length ? items.map(i => cardHTML(i, l.key)).join("") : `<p class="empty">Nothing in this lane.</p>`;
+    return `<section class="lane ${l.key}"><h2>${l.label}</h2>${body}</section>`;
+  }).join("");
+  document.getElementById("cutBody").innerHTML = CUT.map(c =>
+    `<tr><td>${esc(c.id)}</td><td>${esc(c.feature)}</td><td>${esc(c.reason)}</td></tr>`).join("");
+}
+
+document.getElementById("lanes").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const open = card.classList.toggle("open");
+  card.setAttribute("aria-expanded", String(open));
+});
+document.getElementById("lanes").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+const toggle = document.getElementById("themeToggle");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  toggle.textContent = t === "dark" ? "Light theme" : "Dark theme";
+}
+toggle.addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+render();
+</script>
+</body>
+</html>
