@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Now / Next / Later Roadmap</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #ffffff; --text: #1a1a1a; --muted: #4a4a4a;
+    --border: #d4d4d0; --accent: #1f5fa8;
+    --core: #1f5fa8; --adjacent: #7a4a00; --explore: #6b2d8a;
+    --chip-core-bg: #dbe8f7; --chip-adj-bg: #f5e6cc; --chip-exp-bg: #ead8f2;
+    --lane-now: #1d6b3a; --lane-next: #8a5a00; --lane-later: #4a4a4a;
+  }
+  [data-theme="dark"] {
+    --bg: #121316; --surface: #1c1e22; --text: #f2f2f2; --muted: #c4c4c4;
+    --border: #3a3d44; --accent: #8fb8ea;
+    --core: #8fb8ea; --adjacent: #f0c27a; --explore: #d6a8ea;
+    --chip-core-bg: #22364f; --chip-adj-bg: #4a3816; --chip-exp-bg: #3c2448;
+    --lane-now: #7fd39b; --lane-next: #f0c27a; --lane-later: #c4c4c4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 24px 32px 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; max-width: 760px; }
+  button.toggle { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button.toggle:focus-visible, .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  main { padding: 8px 32px 40px; }
+  .mix { margin: 12px 0 24px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; color: var(--muted); }
+  .mix strong { color: var(--text); }
+  .lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .lane h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; }
+  .lane.now h2 { color: var(--lane-now); }
+  .lane.next h2 { color: var(--lane-next); }
+  .lane.later h2 { color: var(--lane-later); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; cursor: pointer; }
+  .card:hover { border-color: var(--accent); }
+  .card-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .card-id { font-weight: 700; font-size: 13px; color: var(--muted); }
+  .card-title { font-weight: 600; margin: 4px 0 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .chip { border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .chip.core { background: var(--chip-core-bg); color: var(--text); }
+  .chip.adjacent { background: var(--chip-adj-bg); color: var(--text); }
+  .chip.explore { background: var(--chip-exp-bg); color: var(--text); }
+  .detail { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .card.open .detail { display: block; }
+  .detail .label { color: var(--text); font-weight: 600; }
+  .detail a { color: var(--accent); }
+  .cut { margin-top: 32px; }
+  .cut h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .empty { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>StreamLine Spotlight · Now / Next / Later</h1>
+    <div class="meta">Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: content searched then played (target +45%) · Guardrail: daily active users. Click any card for rationale and details.</div>
+  </div>
+  <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark theme</button>
+</header>
+<main>
+  <div class="mix"><strong>Now lane mix (70 / 20 / 10):</strong> 100 / 0 / 0 (both items Core). Full backlog: 82 / 9 / 9.</div>
+  <div class="lanes" id="lanes"></div>
+  <section class="cut">
+    <h2>Cut list</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Feature</th><th>Reason</th></tr></thead>
+      <tbody id="cutBody"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const ITEMS = [
+  { id: "SL2a", title: "Mood collections v1", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
+    what: "6 curator-built collections on Spotlight home for Casual Browsers (e.g., \"Friday night, under 90 min\").",
+    shipDone: "Ships: all 6 live by week 8. Done when: content searched then played is reported per collection.",
+    rationale: "Replaces near-identical rows with curated choice, the core of the M1 value proposition.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL1", title: "Spotlight Picks row", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
+    what: "10 hand-picked films a week with a curator note, on home.",
+    shipDone: "Ships: row live for the casual-browser segment by week 4. Done when: click-to-play rate is tracked.",
+    rationale: "Answers the Friday-night scroll directly; the fastest path to more search-then-play.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL2", title: "Mood collections full rollout", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "next",
+    what: "All collections, all markets, curator-set ordering.",
+    scope: "Starts once SL2a shows the primary metric moving.",
+    rationale: "Scales SL2a once v1 proves the primary metric moves.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL3", title: "Curator notes on title pages", value: 4, effort: 1, quadrant: "Quick Win", bucket: "core", lane: "next",
+    what: "\"Why this film matters\" context on each title.",
+    scope: "About 50 curator notes a week, attached to titles in the collections.",
+    rationale: "Adds the context the M2 persona currently goes to Reddit and critic newsletters for.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL5", title: "Remove duplicate titles", value: 4, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "next",
+    what: "Dedupe rule across all recommendation rows.",
+    scope: "One dedupe rule applied across all recommendation rows.",
+    rationale: "Duplicates are a named source of the scroll fatigue in the M2 pain statement.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL4", title: "Mood and occasion search filters", value: 5, effort: 4, quadrant: "Major Project", bucket: "core", lane: "later",
+    what: "Filters by mood and occasion in search.",
+    outcome: "Outcome: fewer abandoned searches.",
+    source: "Source: M2 persona's 20–30 minute search-and-give-up pattern.",
+    rationale: "Strong for search-then-play, but large and overlaps SL2; sequence after collections.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL7", title: "Onboarding taste quiz", value: 3, effort: 3, quadrant: "Time Sinker", bucket: "core", lane: "later",
+    what: "Short taste quiz during onboarding.",
+    outcome: "Outcome: better Month 0→1 retention.",
+    source: "Source: M3 retention data showing the Mo. 0→1 drop.",
+    rationale: "Targets the Mo. 0→1 drop, but the effort is high for a low-confidence lift.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL8", title: "Curator picks email digest", value: 3, effort: 2, quadrant: "Fill-In", bucket: "adjacent", lane: "later",
+    what: "Weekly email of curator picks.",
+    outcome: "Outcome: recovered lapsed subscribers.",
+    source: "Source: AI synthesis, where a lapsed subscriber cancelled to follow a competitor's hand-picked emails.",
+    rationale: "Extends curation to a new channel; a distraction until on-platform picks prove out.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" },
+  { id: "SL10", title: "Festival and critic list import", value: 4, effort: 4, quadrant: "Major Project", bucket: "explore", lane: "later",
+    what: "Import festival and critic \"best of\" lists into Spotlight.",
+    outcome: "Outcome: a test of whether festival and critic lists drive new play sessions.",
+    source: "Source: M2 workaround list (critic newsletters, \"best of\" lists, r/TrueFilm).",
+    rationale: "Taps the critic and festival workaround users already use; unproven, so kept out of this cycle.",
+    metric: "../03-analytics/hypothesis-and-metrics.md" }
+];
+const CUT = [
+  { id: "SL6", feature: "Watchlist and resume-position sync fix", reason: "Real defect, but a platform fix that doesn't address Casual Browser discovery this cycle. Hand to the platform team." },
+  { id: "SL9", feature: "\"Trending Now\" row", reason: "Popularity-driven browsing is the pattern causing the problem. It has no strategic answer." }
+];
+const LANES = [
+  { key: "now", label: "Now" }, { key: "next", label: "Next" }, { key: "later", label: "Later" }
+];
+const BUCKET_LABEL = { core: "70 Core", adjacent: "20 Adjacent", explore: "10 Explore" };
+
+function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function cardHTML(it, lane) {
+  const detailLines = [];
+  if (lane === "now") detailLines.push(`<div><span class="label">What ships:</span> ${esc(it.what)}</div><div>${esc(it.shipDone)}</div>`);
+  else if (lane === "next") detailLines.push(`<div><span class="label">Scope:</span> ${esc(it.scope)}</div>`);
+  else detailLines.push(`<div>${esc(it.outcome)}</div><div>${esc(it.source)}</div>`);
+  detailLines.push(`<div><span class="label">Rationale:</span> ${esc(it.rationale)}</div>`);
+  detailLines.push(`<div><span class="label">Metric:</span> <a href="${it.metric}">Hypothesis &amp; success metrics</a></div>`);
+  return `<article class="card" tabindex="0" role="button" aria-expanded="false">
+    <div class="card-head"><span class="card-id">${esc(it.id)}</span></div>
+    <div class="card-title">${esc(it.title)}</div>
+    <div class="chips">
+      <span class="chip">Value ${it.value}</span>
+      <span class="chip">Effort ${it.effort}</span>
+      <span class="chip">${esc(it.quadrant)}</span>
+      <span class="chip ${it.bucket}">${BUCKET_LABEL[it.bucket]}</span>
+    </div>
+    <div class="detail">${detailLines.join("")}</div>
+  </article>`;
+}
+
+function render() {
+  const lanesEl = document.getElementById("lanes");
+  lanesEl.innerHTML = LANES.map(l => {
+    const items = ITEMS.filter(i => i.lane === l.key);
+    const body = items.length ? items.map(i => cardHTML(i, l.key)).join("") : `<p class="empty">Nothing in this lane.</p>`;
+    return `<section class="lane ${l.key}"><h2>${l.label}</h2>${body}</section>`;
+  }).join("");
+  document.getElementById("cutBody").innerHTML = CUT.map(c =>
+    `<tr><td>${esc(c.id)}</td><td>${esc(c.feature)}</td><td>${esc(c.reason)}</td></tr>`).join("");
+}
+
+document.getElementById("lanes").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const open = card.classList.toggle("open");
+  card.setAttribute("aria-expanded", String(open));
+});
+document.getElementById("lanes").addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("card")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+
+const toggle = document.getElementById("themeToggle");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  toggle.textContent = t === "dark" ? "Light theme" : "Dark theme";
+}
+toggle.addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+render();
+</script>
+</body>
+</html>
