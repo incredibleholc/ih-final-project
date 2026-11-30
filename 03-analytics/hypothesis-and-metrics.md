@@ -1,17 +1,28 @@
-# Hypothesis & Success Metrics
+# Hypothesis & Success Metrics (Module 3)
 
-> **Module 3 · ★ Deliverable 3.** Repo file `03-analytics/hypothesis-and-metrics.md` — part of your submission.
-> Do the lab in the **Module 3 · Exercise Guide** (linked from the Module 3 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
-> It feeds the **Problem, Value & Hypothesis** slide of your Module 6 final deck.
+## Pre-work · Hypothesis check
+- **Role , who you are solving for (from M2):** Engaged film enthusiasts: subscribers who watch several films a week, follow critics and festivals, and are the most likely to cancel because they notice what the library lacks
+- **Goal , what this user is ultimately trying to achieve:** Pick a film they'll love in a few minutes, and discover great cinema they wouldn't have found on their own.
+- **Friction / moment of misery , the specific pain blocking their goal:** They open the app on a Friday night wanting something great, scroll endless algorithmic rows of near-identical thumbnails, and after 20-30 minutes give up, rewatch something familiar, or close the app.
+- **Current workaround , the external tool or manual process they rely on (M2):** IMDb and Rotten Tomatoes (ratings); Google and Reddit (r/movies, r/TrueFilm); critic newsletters, podcasts and "best of" lists; JustWatch (availability); notes apps or watchlists.
+- **Problem Hook , your one-sentence framing of the business crisis (M1):** We must stop subscriber churn among our most engaged users because they can't find anything worth watching in our massive library, forcing them to leave for competitors that curate for them
+- **Value Proposition , the outcome your initiative promised to deliver (M1):** For film enthusiasts who are overwhelmed by choice and don't trust our library presentation, we will deliver StreamLine Spotlight, a human-curated cinema space with expert picks, themed collections and context for why each film matters because churn is rising, curated rivals are capturing share, and our library is a unique asset that curation can turn into an advantage before the loyal viewers are gone.
 
-## Finalized product hypothesis
+## Read your data snapshots
+- **Does the funnel data confirm your M2 friction point, or does it tell a different story? Note where the numbers align with the qualitative pain you found and where they diverge.:** Some of the conversion makes sense with the friction point. It seems that customers are leaving the app more frequently (Avg session length) and (Content searched then played) decreasing. This implies that customers cannot find what they need.
+- **Do the retention patterns align with the workaround your M2 persona used to find content? Note what the Mo. 0→1 drop suggests about the onboarding experience your persona described as frustrating.:** Spotlight seems to show an improvement over the full library; however, the funnel is still weak in the first month in particular. There is a good chance that the app is not intuitive enough for all users, but some users manage to stay on past the pain. This may also support the issue of 'duplicate titles being recommended.'
+- **Does the LTV gap and the content mix (61% trending for Wanderers) confirm the moment of misery your persona described? Note which segment your persona is in and whether the data confirms their pain.:** Based on the lack of churn among Power Users, we should likely change our target group. We should focus on the group that provides balance of high Avg Monthly LTV, % of Base, and Churn v. non-exposed. Power Users have low churn and are not the area of opportunity.
+- **Does the low adoption confirm your persona is burdened by tools they don't use? Note whether the low scheduling adoption (42%) for coordinators matches your M2 moment of misery.:** _(not filled in)_
+- **Does the workflow data match the manual process or hack you documented in M2? Note whether the specific drop-offs or time gaps explain why your persona avoids the digital tool.:** _(not filled in)_
+- **Look at the CSAT heatmap. Which specific cell most directly maps to your persona's friction? Note how the NPS trend justifies the urgency of your M1 Problem Hook.:** _(not filled in)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
-
-## Success metrics
-
-| Metric | Type | Target | Why it matters |
-|---|---|---|---|
-| _North-star_ | | _____ | _____ |
-| _Leading indicator_ | | _____ | _____ |
-| _Guardrail_ | | _____ | _____ |
+## Step 3 · Craft your hypothesis
+- **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:** The moment of misery is that engaged film users "scroll endless algorithmic rows of near-identical thumbnails, and after 20-30 minutes give up, rewatch something familiar, or close the app."
+- **Quantitative evidence (from M3) , name the metric or data point that confirms the pain; cite the number:** Sessions reaching 30+ min is down 8 points from 6 months ago (19% to 11%). Additionally, content searched then played is down 7 points (41% to 34%).
+- **Persona , role, goal, and the friction you confirmed in the reconciliation steps:** Spotlight is best to be targeted towards what we call the 'casual browsers' group, because that group makes up a large percentage of users who show more natural interest in curated content, and are worth more average LTV and engage in more weekly sessions.
+- **Problem you are solving , one sentence describing the specific friction this initiative removes:** The Spotlight initiatives aims to reduce churn in Casual Browsers by providing more curated unique content on demand.
+- **Strategic outcome , what behaviour change do you expect, and how does it map to retention / revenue / churn?:** We expect to see a reduction in churn among Casual Browsers, improving retention.
+- **Primary success metric (initiative signal) , the leading indicator that tells you the gap is closing:** Improve our content searched then played.
+- **Guardrail metric (product signal) , the metric that must NOT drop; it protects your existing base:** Daily active users.
+- **Decision window , how much time or data before you scale, pivot, or kill? minimum threshold to proceed?:** 2 months.
+- **Draft your full hypothesis sentence , one to three sentences; quote the metric, name the persona, name the outcome:** Based on the customer-reported pain of searching without success for 30 minutes before closing the app and the drop-off in the last 6 months of sessions lasting 30+ minutes, I believe that solving curated search for Casual Browsers will result in reduced churn, as measured by a +15% change in Sessions reaching 30+ minutes. I will protect daily active users and will make a go/no-go decision after a 2 month period.
