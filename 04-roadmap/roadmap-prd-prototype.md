@@ -58,12 +58,90 @@ Full backlog (10 rows), for reference: **50 / 40 / 10** (5 Core, 4 Adjacent, 1 E
 
 ## PRD snippets
 
-_The key elements of your simplified PRD._
+**Spotlight Curated Rail (A1)** · Author: Me · Status: Draft · Target: High-Fidelity Prototype
 
-_____
+### 1. The Big Picture
+
+**Vision:** Casual Browsers open StreamLine and find a film worth playing in under three minutes, from picks a named curator stands behind.
+
+**Press release.** Casual Browsers spend 20 to 30 minutes scrolling near-identical algorithmic rows on a Friday night, then give up, rewatch something familiar, or leave for Letterboxd, Reddit and JustWatch. The Spotlight Curated Rail puts a hand-picked row of films above those rows on home. Each tile names the curator who chose it and gives a one-line note on why it's there, and one tap opens the title page with a play button.
+
+The rail is built for the moment the persona is stuck in. Curators, not the recommender, set the order, so the rail doesn't repeat the lists people already distrust. The curator profile tells the user who is behind each pick, which is the trust signal the M2 interviews asked for, so a Casual Browser can decide in one tap instead of cross-checking ratings sites.
+
+**Success metrics**
+- **Primary:** content searched then played, from 34% today to 45% (+11 points) within the 2-month decision window.
+- **Guardrail:** daily active users must not drop from current baseline.
+
+### 2. The Details
+
+**User stories**
+
+1. **As a** Casual Browser on a Friday night, **I want** a short list of films a curator has picked **so that** I can choose one in a few minutes instead of scrolling for 20 to 30.
+   - *Acceptance:* The rail appears above the algorithmic rows on home for the Casual Browser segment. It shows 10 tiles. Each tile shows the title, year, runtime and curator name.
+2. **As a** Casual Browser unsure about a pick, **I want** to see who chose it and why **so that** I trust it enough to press play.
+   - *Acceptance:* Each tile carries a one-line curator note. Tapping the curator name opens a curator profile with a photo, a bio, a byline and that curator's picks in the library. The profile is reachable from the tile in one tap.
+3. **As a** Casual Browser who has found a film, **I want** to start it in one tap **so that** I don't leave to check JustWatch or Letterboxd.
+   - *Acceptance:* Tapping a tile opens the title page with the play button visible without scrolling. Play starts within 2 seconds on a standard connection. Titles unavailable in the user's region are not shown on the rail.
+
+**Screens to build (exactly 3)**
+
+1. **Entry point: Home with the rail.** Spotlight rail header ("Picked by curators"); 10 horizontal tiles (poster, title, year, runtime, curator name); a "See all" link; a weekly edition date; the algorithmic rows below, unchanged.
+2. **Feature core: Title page with curator context.** Title, year, runtime, the curator's one-line note, a curator byline with a tap target to the profile, a Play button above the fold; a curator profile sheet (photo, bio, byline, 3 picks).
+3. **Success / confirmation: Playback started.** A confirmation strip ("Playing · Picked by [curator]"), a Back to Spotlight link, and the event recorded for the rail tile (impression, tap, play start).
+
+**Functional requirements** (from Must have)
+1. The rail renders above all algorithmic rows for users in the Casual Browser segment, and for no other segment, on every home load.
+2. Rail order is fixed by the curator's edition; no algorithmic ranking is applied within the rail.
+3. Every tile opens its title page in one tap, and that page exposes the Play button without scrolling.
+4. Every tile and curator name has a profile reachable in one tap; a profile lists the curator's name, byline, bio and 3 picks.
+5. The rail logs impression, tile tap and play start, each tagged with segment and curator ID, and sends them to the existing analytics pipeline.
+6. Each tile shows a title, year, runtime and curator name; no tile renders with a missing field.
+7. The rail shows a weekly edition date, and the edition changes at least once every 7 days.
+
+**Smart behaviors**
+
+| Situation | Outcome |
+|---|---|
+| IF user is in the Casual Browser segment, THEN | the rail renders above the algorithmic rows on home. |
+| IF user is not in the segment, THEN | the rail is hidden and home is unchanged. |
+| IF a tile is tapped, THEN | the title page opens with the Play button above the fold. |
+| IF a curator name or byline is tapped, THEN | the curator profile sheet opens, with the curator's 3 picks. |
+| IF a title is unavailable in the user's region, THEN | it is removed from the rail at render time and the rail shows the next curated pick. |
+| IF the rail has fewer than 10 valid titles, THEN | the rail shows the valid titles, and the edition is flagged to the curation team. |
+| IF the user presses Play, THEN | playback starts and the play-start event is logged with the tile's curator ID. |
+
+**Technical constraints (what not to build)**
+- No external APIs: the prototype and any build use the curated edition data in the app only.
+- No login: the rail and profiles are readable without sign-in.
+- useState only: no state library, no data fetching layer; the rail is driven by local state.
+- No AI-generated text anywhere on the rail: curator notes and bios are written by people.
+
+### 3. The Logistics
+
+**Features out (from Won't have)**
+- Algorithmic ordering inside the rail (A5).
+- Mood filter and mood entry point (A4 full rollout).
+- Digest email (A6).
+- AI "Why You'll Love This" labels (moved to Won't, pending the trust check).
+- Watch Party, offline download (out of scope for Spotlight this cycle).
+
+**Edge cases**
+- **Unhappy path, empty edition:** if the curated edition is empty for a segment, the rail is hidden. It never falls back to an algorithmic list.
+- **Unhappy path, dead tile:** a title that fails to load shows a "Not available right now" message and the next curated pick. It never shows a blank tile.
+- **Unhappy path, curator leaves:** a profile for a curator who has left still displays their picks, labelled "Former curator", and the rail edition is flagged for a new curator.
+- **Safety / hallucination guard:** no generated text appears on the rail. Every curator note and bio is an approved human-written string in the edition data; the prototype and build reject any tile without an approved note.
+
+**Decision log**
+1. **Curator-set order, not algorithmic.** The persona has spent 20 to 30 minutes distrusting algorithmic rows; any algorithm inside the rail would reproduce the misery we are removing. Trade-off: the team must staff a weekly edition.
+2. **No AI-written copy on the rail.** The AI synthesis says users trust human curation over algorithmic suggestions. AI labels would contradict that and are held out of this cycle. Trade-off: the rail has less personalisation than the A2 label would have given.
+
+**Evals (targets)**
+1. **Accuracy:** 100% of rail tiles resolve to a playable title in the user's region, checked daily. Any dead tile is a failure.
+2. **Time-on-task:** median time from home load to play start, for rail-sourced plays, is 3 minutes or less. Current browse-to-play time for the persona is 20 to 30 minutes.
+3. **Safety triggers:** zero rail tiles with missing curator attribution or non-approved copy, and zero algorithmic items inside the rail, checked on every edition publish.
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+Prototype: `04-roadmap/prototype.html` (open in a browser). It demonstrates the core moment-of-misery flow: a curator rail on home, one tap to a title page with curator context and a Play button, a curator profile, and a playback confirmation with rail events logged.
