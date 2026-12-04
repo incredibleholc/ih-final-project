@@ -58,15 +58,15 @@ Full backlog (10 rows), for reference: **50 / 40 / 10** (5 Core, 4 Adjacent, 1 E
 
 ## PRD snippets
 
-**Spotlight Curated Rail (A1)** · Author: Me · Status: Draft · Target: High-Fidelity Prototype
+**Mood-Based Entry Point v1 (A4)** · Author: Me · Status: Draft · Target: High-Fidelity Prototype
 
 ### 1. The Big Picture
 
-**Vision:** Casual Browsers open StreamLine and find a film worth playing in under three minutes, from picks a named curator stands behind.
+**Vision:** Casual Browsers pick a mood the moment they open StreamLine, and get a short, curator-picked list that fits it, so the Friday-night search ends in a play, not a scroll.
 
-**Press release.** Casual Browsers spend 20 to 30 minutes scrolling near-identical algorithmic rows on a Friday night, then give up, rewatch something familiar, or leave for Letterboxd, Reddit and JustWatch. The Spotlight Curated Rail puts a hand-picked row of films above those rows on home. Each tile names the curator who chose it and gives a one-line note on why it's there, and one tap opens the title page with a play button.
+**Press release.** Casual Browsers spend 20 to 30 minutes on a Friday night scrolling near-identical algorithmic rows, then give up, rewatch something familiar, or leave for Letterboxd, Reddit and JustWatch. Mood-Based Entry Point asks one question first: what do you feel like tonight? Four moods (Easy watch, Slow burn, Thrill me, Something new) filter the Spotlight rail to the curator picks tagged for that mood. Tapping a mood takes one tap, and the user can change it from a chip on home at any time.
 
-The rail is built for the moment the persona is stuck in. Curators, not the recommender, set the order, so the rail doesn't repeat the lists people already distrust. The curator profile tells the user who is behind each pick, which is the trust signal the M2 interviews asked for, so a Casual Browser can decide in one tap instead of cross-checking ratings sites.
+The mood step replaces the decision the persona is stuck on. Instead of judging 200 thumbnails, they choose a feeling and see a short list that matches it, in the curators' order and with their names attached. That gives the persona a fast path to play, and the mood choice is the signal we need to see whether the search-then-play rate moves.
 
 **Success metrics**
 - **Primary:** content searched then played, from 34% today to 45% (+11 points) within the 2-month decision window.
@@ -76,72 +76,71 @@ The rail is built for the moment the persona is stuck in. Curators, not the reco
 
 **User stories**
 
-1. **As a** Casual Browser on a Friday night, **I want** a short list of films a curator has picked **so that** I can choose one in a few minutes instead of scrolling for 20 to 30.
-   - *Acceptance:* The rail appears above the algorithmic rows on home for the Casual Browser segment. It shows 10 tiles. Each tile shows the title, year, runtime and curator name.
-2. **As a** Casual Browser unsure about a pick, **I want** to see who chose it and why **so that** I trust it enough to press play.
-   - *Acceptance:* Each tile carries a one-line curator note. Tapping the curator name opens a curator profile with a photo, a bio, a byline and that curator's picks in the library. The profile is reachable from the tile in one tap.
-3. **As a** Casual Browser who has found a film, **I want** to start it in one tap **so that** I don't leave to check JustWatch or Letterboxd.
-   - *Acceptance:* Tapping a tile opens the title page with the play button visible without scrolling. Play starts within 2 seconds on a standard connection. Titles unavailable in the user's region are not shown on the rail.
+1. **As a** Casual Browser opening StreamLine on a Friday night, **I want** to pick how I feel **so that** I get a short list that fits tonight without scrolling.
+   - *Acceptance:* On first open of a session, the mood picker shows four moods before home. Tapping one opens home with the rail filtered to that mood in one tap.
+2. **As a** Casual Browser whose mood has changed, **I want** to switch moods without starting over **so that** I can try another list in one tap.
+   - *Acceptance:* A mood chip on home shows the current mood. Tapping it opens the four moods. Switching mood re-filters the rail immediately, with no reload.
+3. **As a** Casual Browser who picked a mood with nothing in it, **I want** a clear next step **so that** I don't hit a dead end.
+   - *Acceptance:* If the mood has zero titles in the user's region, the rail shows "Nothing for this mood yet" with the other three moods as buttons. The rail is never blank.
 
 **Screens to build (exactly 3)**
 
-1. **Entry point: Home with the rail.** Spotlight rail header ("Picked by curators"); 10 horizontal tiles (poster, title, year, runtime, curator name); a "See all" link; a weekly edition date; the algorithmic rows below, unchanged.
-2. **Feature core: Title page with curator context.** Title, year, runtime, the curator's one-line note, a curator byline with a tap target to the profile, a Play button above the fold; a curator profile sheet (photo, bio, byline, 3 picks).
-3. **Success / confirmation: Playback started.** A confirmation strip ("Playing · Picked by [curator]"), a Back to Spotlight link, and the event recorded for the rail tile (impression, tap, play start).
+1. **Entry point: Mood picker.** Heading ("What do you feel like tonight?"); four mood cards (Easy watch, Slow burn, Thrill me, Something new), each with a one-line description; no login field; a "Show all picks" link that goes to the unfiltered rail.
+2. **Feature core: Mood-filtered rail and title page.** Mood chip (current mood, tap to change); the filtered rail of up to 10 tiles (title, year, runtime, curator name); tapping a tile opens the title page with the curator note and a Play button above the fold; the empty-mood message with the other three moods when needed.
+3. **Success / confirmation: Playback started.** A confirmation strip showing the title, the curator, and the mood it came from ("Playing · Burning · Picked by Ana Reyes · Slow burn"); a Back to picks link that returns to the same mood.
 
-**Functional requirements** (from Must have)
-1. The rail renders above all algorithmic rows for users in the Casual Browser segment, and for no other segment, on every home load.
-2. Rail order is fixed by the curator's edition; no algorithmic ranking is applied within the rail.
-3. Every tile opens its title page in one tap, and that page exposes the Play button without scrolling.
-4. Every tile and curator name has a profile reachable in one tap; a profile lists the curator's name, byline, bio and 3 picks.
-5. The rail logs impression, tile tap and play start, each tagged with segment and curator ID, and sends them to the existing analytics pipeline.
-6. Each tile shows a title, year, runtime and curator name; no tile renders with a missing field.
-7. The rail shows a weekly edition date, and the edition changes at least once every 7 days.
+**Functional requirements** (draft Must have, pending approval)
+1. The mood picker appears on first open of each session for the Casual Browser segment, before the home screen renders, and shows exactly four moods.
+2. Choosing a mood filters the Spotlight rail to curator-tagged titles for that mood only, in the order the curator set. No algorithmic ordering is applied.
+3. The current mood is shown as a chip on home, and one tap opens the mood picker to change it. A change re-filters the rail with no reload.
+4. The rail shows at most 10 tiles per mood. A title appears under a mood only if the curator tagged it with that mood.
+5. The mood picker does not require login. It is available on every app open, signed in or not.
+6. When a mood has zero valid titles in the user's region, the rail shows the empty-mood message and the other three moods. It never shows a blank rail.
+7. The mood-selection event is logged with segment and mood ID. Impression, tile tap and play start events for the rail carry the same mood ID.
 
 **Smart behaviors**
 
 | Situation | Outcome |
 |---|---|
-| IF user is in the Casual Browser segment, THEN | the rail renders above the algorithmic rows on home. |
-| IF user is not in the segment, THEN | the rail is hidden and home is unchanged. |
-| IF a tile is tapped, THEN | the title page opens with the Play button above the fold. |
-| IF a curator name or byline is tapped, THEN | the curator profile sheet opens, with the curator's 3 picks. |
-| IF a title is unavailable in the user's region, THEN | it is removed from the rail at render time and the rail shows the next curated pick. |
-| IF the rail has fewer than 10 valid titles, THEN | the rail shows the valid titles, and the edition is flagged to the curation team. |
-| IF the user presses Play, THEN | playback starts and the play-start event is logged with the tile's curator ID. |
+| IF a Casual Browser opens the app, THEN | the mood picker shows before home, with four moods. |
+| IF the user taps a mood, THEN | home opens with the rail filtered to that mood, in curator order. |
+| IF the user taps the mood chip, THEN | the mood picker opens, and choosing a new mood re-filters the rail at once. |
+| IF a mood has 0 valid titles in the region, THEN | the rail shows "Nothing for this mood yet" and the other three moods. |
+| IF a mood has fewer than 10 valid titles, THEN | the rail shows the valid titles and flags the edition to the curation team. |
+| IF the user taps "Show all picks", THEN | the unfiltered Spotlight rail opens, and the mood chip reads "All moods". |
+| IF the user presses Play, THEN | playback starts and the play-start event is logged with the mood ID and curator ID. |
 
 **Technical constraints (what not to build)**
-- No external APIs: the prototype and any build use the curated edition data in the app only.
-- No login: the rail and profiles are readable without sign-in.
-- useState only: no state library, no data fetching layer; the rail is driven by local state.
-- No AI-generated text anywhere on the rail: curator notes and bios are written by people.
+- No external APIs: moods, tags and curator data come from the curated edition in the app only.
+- No login: the mood picker is shown to everyone on app open. The A4 idea of "on login" is changed to "on app open" so the feature doesn't depend on a sign-in flow.
+- useState only: the current mood lives in local state. No state library, no persistence layer. Mood resets to the picker on the next app open.
+- No AI-generated text: mood descriptions and curator notes are approved human-written copy.
 
 ### 3. The Logistics
 
 **Features out (from Won't have)**
-- Algorithmic ordering inside the rail (A5).
-- Mood filter and mood entry point (A4 full rollout).
-- Digest email (A6).
-- AI "Why You'll Love This" labels (moved to Won't, pending the trust check).
-- Watch Party, offline download (out of scope for Spotlight this cycle).
+- Personalised or learned moods (AI inference of mood from watch history).
+- Mood as a search filter (A9 Advanced Filter Engine, cut this cycle).
+- Full rollout of mood filtering across all search results (A4 full rollout, Next).
+- Mood remembered across sessions (needs persistence, out of the useState-only constraint).
 
 **Edge cases**
-- **Unhappy path, empty edition:** if the curated edition is empty for a segment, the rail is hidden. It never falls back to an algorithmic list.
-- **Unhappy path, dead tile:** a title that fails to load shows a "Not available right now" message and the next curated pick. It never shows a blank tile.
-- **Unhappy path, curator leaves:** a profile for a curator who has left still displays their picks, labelled "Former curator", and the rail edition is flagged for a new curator.
-- **Safety / hallucination guard:** no generated text appears on the rail. Every curator note and bio is an approved human-written string in the edition data; the prototype and build reject any tile without an approved note.
+- **Unhappy path, empty mood:** the empty-mood message and the other three moods appear. The rail is never blank, and we never fall back to an unfiltered list silently.
+- **Unhappy path, mood-tag mismatch:** if a title's mood tag is removed mid-edition, it drops from that mood at the next render and the edition is flagged.
+- **Unhappy path, unavailable title:** a mood tile that fails to load shows "Not available right now" and the next curated pick for that mood.
+- **Safety / hallucination guard:** no generated text. Mood labels, descriptions and curator notes are approved strings in the edition data. A title can only appear under a mood if a curator tagged it, so nothing is inferred by the system.
 
 **Decision log**
-1. **Curator-set order, not algorithmic.** The persona has spent 20 to 30 minutes distrusting algorithmic rows; any algorithm inside the rail would reproduce the misery we are removing. Trade-off: the team must staff a weekly edition.
-2. **No AI-written copy on the rail.** The AI synthesis says users trust human curation over algorithmic suggestions. AI labels would contradict that and are held out of this cycle. Trade-off: the rail has less personalisation than the A2 label would have given.
+1. **Mood on app open, not on login.** The A4 backlog item says "on login", but the technical constraint is no login, and mood should be a per-visit choice, not a stored preference. Trade-off: the picker shows to every user on every open, so it must be skippable with "Show all picks" to avoid friction for repeat users.
+2. **Four moods, curator-tagged, no inference.** Four moods keep the choice to one tap and match what the persona describes (a feeling, not a genre). The system never infers a mood. Trade-off: a title can only show under a mood if a curator tagged it, so the curation team carries the tagging load every week.
 
 **Evals (targets)**
-1. **Accuracy:** 100% of rail tiles resolve to a playable title in the user's region, checked daily. Any dead tile is a failure.
-2. **Time-on-task:** median time from home load to play start, for rail-sourced plays, is 3 minutes or less. Current browse-to-play time for the persona is 20 to 30 minutes.
-3. **Safety triggers:** zero rail tiles with missing curator attribution or non-approved copy, and zero algorithmic items inside the rail, checked on every edition publish.
+1. **Accuracy:** 100% of titles shown under a mood carry that mood's curator tag, checked on every edition publish. Any mismatch is a failure.
+2. **Time-on-task:** median time from app open to play start, for mood-sourced plays, is 3 minutes or less. Current browse-to-play time for the persona is 20 to 30 minutes.
+3. **Safety triggers:** zero moods with a blank rail, zero titles shown without a curator tag, and zero generated strings on the mood screens, checked on every edition publish.
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-Prototype: `04-roadmap/prototype.html` (open in a browser). It demonstrates the core moment-of-misery flow: a curator rail on home, one tap to a title page with curator context and a Play button, a curator profile, and a playback confirmation with rail events logged.
+Prototype: `04-roadmap/prototype.html` (open in a browser). It demonstrates the mood entry flow: pick one of four moods, see the curator rail filtered to that mood, open a title, and confirm playback with mood and curator logged.
