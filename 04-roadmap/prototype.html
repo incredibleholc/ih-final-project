@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotlight Curated Rail · Prototype</title>
+<style>
+  :root { --bg:#f7f7f5; --surface:#fff; --text:#1a1a1a; --muted:#4a4a4a; --border:#d4d4d0; --accent:#1f5fa8; --accent-text:#fff; --tile:#eceae4; }
+  [data-theme="dark"] { --bg:#121316; --surface:#1c1e22; --text:#f2f2f2; --muted:#c4c4c4; --border:#3a3d44; --accent:#8fb8ea; --accent-text:#0d1117; --tile:#262a31; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:2; }
+  header.top h1 { font-size:16px; margin:0; }
+  button { font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:6px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; }
+  button:focus-visible, .tile:focus-visible, a:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .muted { color:var(--muted); font-size:13px; }
+  main { max-width:880px; margin:0 auto; padding:20px; }
+  .screen { display:none; }
+  .screen.active { display:block; }
+  .rail-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .rail-head h2 { font-size:18px; margin:0; }
+  .rail { display:flex; gap:12px; overflow-x:auto; padding:12px 0 16px; }
+  .tile { flex:0 0 150px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:0; cursor:pointer; text-align:left; overflow:hidden; color:var(--text); }
+  .tile .poster { height:200px; background:var(--tile); display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--muted); padding:8px; text-align:center; }
+  .tile .body { padding:8px 10px 10px; }
+  .tile .t { font-weight:600; font-size:14px; }
+  .tile .c { font-size:12px; color:var(--muted); }
+  .section { margin-top:18px; border:1px dashed var(--border); border-radius:8px; padding:14px; color:var(--muted); font-size:13px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px; }
+  .card h2 { margin:0 0 4px; font-size:20px; }
+  .note { border-left:3px solid var(--accent); padding:6px 12px; margin:12px 0; }
+  .byline { margin:8px 0 14px; }
+  .byline button { padding:2px 8px; font-size:13px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  .confirm { margin-top:14px; padding:12px; border:1px solid var(--accent); border-radius:8px; background:var(--surface); }
+  .profile { margin-top:14px; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+  .profile ul { margin:6px 0 0 18px; padding:0; }
+  .hidden { display:none !important; }
+  .empty { color:var(--muted); font-style:italic; }
+  .events { margin-top:18px; font-size:12px; color:var(--muted); }
+  .events code { color:var(--text); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>StreamLine · Spotlight prototype</h1>
+  <button id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark theme</button>
+</header>
+<main>
+  <!-- Screen 1: Entry point — Home with the rail -->
+  <section class="screen active" id="screen-home" aria-label="Home">
+    <div class="rail-head">
+      <div>
+        <h2>Picked by curators</h2>
+        <div class="muted">Edition: week of 30 Nov · updated weekly</div>
+      </div>
+      <button type="button" id="seeAll">See all</button>
+    </div>
+    <div class="rail" id="rail" role="list"></div>
+    <div class="section">Algorithmic rows (unchanged) appear below the rail for this segment.</div>
+    <div class="events" id="eventLog" aria-live="polite"></div>
+  </section>
+
+  <!-- Screen 2: Feature core — title page with curator context -->
+  <section class="screen" id="screen-title" aria-label="Title page">
+    <button type="button" data-back>&larr; Back to Spotlight</button>
+    <div class="card" style="margin-top:12px;">
+      <h2 id="tTitle"></h2>
+      <div class="muted" id="tMeta"></div>
+      <div class="note" id="tNote"></div>
+      <div class="byline">
+        <span class="muted">Picked by </span>
+        <button type="button" id="tCuratorBtn"></button>
+      </div>
+      <div class="row">
+        <button type="button" class="primary" id="playBtn">Play</button>
+      </div>
+      <div id="profile" class="profile hidden" role="dialog" aria-label="Curator profile"></div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Success / confirmation — playback started -->
+  <section class="screen" id="screen-play" aria-label="Playback started">
+    <div class="confirm" role="status">
+      <strong id="pTitle"></strong>
+      <div class="muted" id="pLine"></div>
+    </div>
+    <div class="row">
+      <button type="button" data-back>Back to Spotlight</button>
+    </div>
+    <div class="events" id="playEvents"></div>
+  </section>
+
+  <p class="muted" style="margin-top:28px;">Prototype only. Curator notes and bios are approved human-written copy; no AI-generated text appears on the rail. Events are logged to the on-screen list below.</p>
+</main>
+<script>
+const CURATORS = {
+  "c1": { name: "Ana Reyes", byline: "Festival programmer, 12 years on the circuit", bio: "Ana programs a regional film festival and writes a monthly picks column for casual viewers.", picks: ["Paris, Texas", "In the Mood for Love", "Burning"] },
+  "c2": { name: "Marcus Oyelaran", byline: "Critic and podcast host on world cinema", bio: "Marcus hosts a weekly podcast about international films and picks one 'after dinner' title every week.", picks: ["Shoplifters", "Cléo from 5 to 7", "Portrait of a Lady on Fire"] }
+};
+const TITLES = [
+  { id: "t1", title: "Paris, Texas", year: 1984, runtime: 145, curator: "c1", note: "A slow road film that rewards the attention you'd otherwise spend scrolling.", region: "US" },
+  { id: "t2", title: "In the Mood for Love", year: 2000, runtime: 98, curator: "c1", note: "A short, luminous film for a night when you want one great movie, not a list.", region: "US" },
+  { id: "t3", title: "Shoplifters", year: 2018, runtime: 121, curator: "c2", note: "A quiet family drama that pays off in the last twenty minutes.", region: "US" },
+  { id: "t4", title: "Cléo from 5 to 7", year: 1962, runtime: 90, curator: "c2", note: "Under 90 minutes of Paris, shot in real time.", region: "US" },
+  { id: "t5", title: "Burning", year: 2018, runtime: 148, curator: "c1", note: "A slow-burn thriller with a payoff that's worth the long wait.", region: "UK" }
+];
+const REGION = "US";
+const EDITION = TITLES.filter(t => t.region === REGION).slice(0, 10);
+const events = [];
+const $ = id => document.getElementById(id);
+
+function logEvent(name, detail) {
+  const t = new Date().toLocaleTimeString();
+  events.unshift(`${t} · <code>${name}</code> ${detail}`);
+  $("eventLog").innerHTML = events.slice(0, 6).join("<br>");
+  $("playEvents").innerHTML = events.slice(0, 6).join("<br>");
+}
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === "screen-" + id));
+  window.scrollTo(0, 0);
+}
+function openTitle(t) {
+  $("tTitle").textContent = t.title;
+  $("tMeta").textContent = `${t.year} · ${t.runtime} min`;
+  $("tNote").textContent = t.note;
+  const c = CURATORS[t.curator];
+  $("tCuratorBtn").textContent = c.name;
+  $("tCuratorBtn").dataset.curator = t.curator;
+  $("profile").classList.add("hidden");
+  $("playBtn").dataset.title = t.id;
+  show("title");
+}
+function renderRail() {
+  const rail = $("rail");
+  if (EDITION.length === 0) {
+    rail.innerHTML = `<p class="empty">Rail hidden: no curated picks for this region.</p>`;
+    return;
+  }
+  rail.innerHTML = EDITION.map(t => {
+    const c = CURATORS[t.curator];
+    return `<button class="tile" type="button" role="listitem" data-id="${t.id}" aria-label="${t.title}, picked by ${c.name}">
+      <div class="poster">${t.title}</div>
+      <div class="body"><div class="t">${t.title}</div><div class="c">${t.year} · ${t.runtime} min</div><div class="c">${c.name}</div></div>
+    </button>`;
+  }).join("");
+  EDITION.forEach(t => logEvent("rail_impression", `· tile ${t.id} · segment casual_browser`));
+}
+
+$("rail").addEventListener("click", e => {
+  const btn = e.target.closest(".tile");
+  if (!btn) return;
+  const t = TITLES.find(x => x.id === btn.dataset.id);
+  logEvent("rail_tile_tap", `· ${t.id} · curator ${t.curator}`);
+  openTitle(t);
+});
+$("tCuratorBtn").addEventListener("click", () => {
+  const c = CURATORS[$("tCuratorBtn").dataset.curator];
+  $("profile").innerHTML = `<strong>${c.name}</strong><div class="muted">${c.byline}</div><p>${c.bio}</p><div>Picks in the library:</div><ul>${c.picks.map(p => `<li>${p}</li>`).join("")}</ul>`;
+  $("profile").classList.remove("hidden");
+  logEvent("curator_profile_open", `· ${$("tCuratorBtn").dataset.curator}`);
+});
+$("playBtn").addEventListener("click", () => {
+  const t = TITLES.find(x => x.id === $("playBtn").dataset.title);
+  const c = CURATORS[t.curator];
+  $("pTitle").textContent = `Playing · ${t.title}`;
+  $("pLine").textContent = `Picked by ${c.name}`;
+  logEvent("rail_play_start", `· ${t.id} · curator ${t.curator}`);
+  show("play");
+});
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => show("home")));
+$("seeAll").addEventListener("click", () => {
+  $("rail").scrollLeft = 0;
+  logEvent("rail_see_all", "· edition list");
+});
+
+const toggle = $("themeToggle");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  toggle.textContent = t === "dark" ? "Light theme" : "Dark theme";
+}
+toggle.addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+applyTheme(matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+renderRail();
+</script>
+</body>
+</html>
