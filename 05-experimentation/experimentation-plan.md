@@ -6,24 +6,25 @@
 
 ## Overview
 
-StreamLine Spotlight tests whether a mood-based entry point to a curator-picked rail gets Casual Browsers to a first play faster than today's algorithmic home. The test is a two-arm A/B run for 14 days of outcome data per user, with a 2-month go/no-go decision window. Items marked **[TBD]** need data that isn't in the repo yet and must be filled in before launch.
+StreamLine Spotlight tests whether a mood-based entry point to a curator-picked rail gets Casual Browsers to longer, more engaged sessions. The test is a two-arm A/B run, with 14 days of outcome data per user and a 2-month go/no-go decision window. Items marked **[TBD]** still need data before launch.
 
 ## What you're testing
 
 | Element | Detail |
 |---|---|
-| **Hypothesis under test** | Casual Browsers who pick a mood on app open and see a curator-picked list will reach a first play faster than Casual Browsers on the algorithmic home, measured by the share of sessions that start a play within 5 minutes of opening the app, within 14 days. DAU is protected. |
+| **Hypothesis under test** | Casual Browsers who pick a mood on app open and see a curator-picked list will be more likely to reach 30+ minutes in a session, from 11% to 13% (+2 points) within 14 days. DAU is protected. |
 | **Segment** | Casual Browsers (persona from M3). Assignment is at user level, and only users in this segment enter the test. |
 | **Experiment design** | A/B, 50/50 split, two arms. Control is today's home (algorithmic rows, no rail, no mood picker). Variant is the full Spotlight mood flow: mood picker on app open, mood-filtered curator rail on home, title page, and play. |
 | **Attribution limit** | The variant is one bundled treatment (A4 mood picker + A1 curator rail). A win shows the flow works. It does not show whether the mood step or the curator content drove it. A follow-up test is needed to split them, and is out of scope here. |
-| **Primary metric** | **Play-start rate within 5 minutes:** the share of sessions (per user, first session per 14 days) that start a play within 5 minutes of app open. Replaces "content searched then played", which only counts plays that follow a search, so a mood → rail → play path would not register. |
-| **Baseline (primary)** | **[TBD]:** measure the play-start-within-5-minutes rate for Casual Browsers in the control arm over the 14 days before launch. The 34% content-searched-then-played rate is not a baseline for this metric. |
-| **Secondary metrics** | Content searched then played (the M3 metric, baseline 34%, reported for continuity); median time from app open to play start; plays per user per 14 days. |
+| **Primary metric** | **Sessions reaching 30+ min:** the share of Casual Browser sessions that last 30 minutes or more. Measured per user, first session in the 14-day window. |
+| **Baseline (primary)** | **11%** for Casual Browsers, down from 19% six months ago (−8 points). |
+| **Caveat on the primary** | A longer session is not always a better one. A mood picker could add browsing time without a play. The secondary metrics below check this. |
+| **Secondary metrics** | Share of sessions with a play start (new; no baseline yet); content searched then played (baseline 34%, reported for continuity); median time from app open to play start; plays per user per 14 days. |
 | **Guardrail metric** | **Daily active users**, must not drop. Second guardrail: **app opens with no play start in the same session**, to catch the mood picker adding friction. |
-| **Minimum detectable effect** | +2 percentage points on the primary metric. Matches the number this brief was pressure-tested against. |
-| **Sample size** | Two-sided α = 0.05, power 80%, per arm. At a 34% base, +2 points requires **8,927 Casual Browsers per arm**. If the primary baseline turns out different from 34%, recompute with the same formula before launch. **[TBD]:** recalculate once the real primary baseline is known. |
-| **Significance threshold** | α = 0.05, two-sided. This replaces the earlier "p = 0.03", which would require about 10,300 per arm and gave only about 74% power at 8,927. |
-| **Duration** | Enrollment until both arms reach the sample size, plus 14 days of outcome window. Formula: (8,927 × 2 ÷ eligible Casual Browsers per day) + 14 days. **[TBD]:** eligible daily traffic. Example: at 1,000 eligible users per day, about 18 + 14 = 32 days. |
+| **Minimum detectable effect** | +2 percentage points on the primary metric (11% → 13%). |
+| **Sample size** | Two-sided α = 0.05, power 80%, per arm. At an 11% base, +2 points requires **4,141 Casual Browsers per arm**, or 8,282 in total. |
+| **Significance threshold** | α = 0.05, two-sided. |
+| **Duration** | Enrollment until both arms reach the sample size, plus 14 days of outcome window. Formula: (4,141 × 2 ÷ eligible Casual Browsers per day) + 14 days. Eligible daily traffic is the input for this calculation. |
 | **Held constant** | App version, recommendation engine, notifications, onboarding, login flow, and content catalogue. Control and variant show the same titles. Only the home entry point and rail differ. |
 | **Sample-ratio check** | Arm counts must be within 1% of 50/50. A larger imbalance invalidates the test before any result is read. |
 | **Decision window** | 2 months from launch, aligned with the M3 decision window. |
@@ -33,7 +34,7 @@ StreamLine Spotlight tests whether a mood-based entry point to a curator-picked 
 Decide on the primary metric after the full 14-day outcome window for every enrolled user, and after the sample-ratio check passes.
 
 - **Ship** if **all** of these hold:
-  - Primary lift is at least +2 percentage points.
+  - Primary lift is at least +2 percentage points (11% → 13%).
   - The 95% confidence interval for the lift has a lower bound above 0.
   - Variant DAU is no more than 1% below control (non-inferiority).
   - The app-opens-without-play rate in the variant is no more than 2 points above control.

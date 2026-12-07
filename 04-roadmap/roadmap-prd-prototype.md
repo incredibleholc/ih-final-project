@@ -6,7 +6,7 @@
 
 ## Roadmap
 
-**Scope:** StreamLine Spotlight · Scenario A backlog (A1–A10) · 6 engineers · 2-month cycle. **Persona:** Engaged Casual Browsers. **Primary metric:** content searched then played (target +45%). **Guardrail:** daily active users.
+**Scope:** StreamLine Spotlight · Scenario A backlog (A1–A10) · 6 engineers · 2-month cycle. **Persona:** Engaged Casual Browsers. **Primary metric:** sessions reaching 30+ min (baseline 11%, target +2 points). **Guardrail:** daily active users.
 
 ### Scoring
 
@@ -27,7 +27,7 @@
 
 Capacity: 6 engineers over 2 months. One major project (v1 slice) plus one quick win. No Explore item scores Value 4 or 5, so the second slot stays with the quick win.
 
-- **A1 Spotlight Curated Rail (Core, quick win).** Ships a hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment. **Done when:** the rail is live by week 4 and content searched then played is tracked against it.
+- **A1 Spotlight Curated Rail (Core, quick win).** Ships a hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment. **Done when:** the rail is live by week 4 and sessions reaching 30+ min is tracked against it.
 - **A4 Mood-Based Entry Point v1 (Core, major project v1).** Ships a mood picker on login with 4 moods that filter the rail. **Done when:** the picker is live by week 8, mood selection is tracked, and DAU is checked against the guardrail.
 
 ### Next
@@ -69,7 +69,7 @@ Full backlog (10 rows), for reference: **50 / 40 / 10** (5 Core, 4 Adjacent, 1 E
 The rail is built for the moment the persona is stuck in. Curators, not the recommender, set the order, so the rail doesn't repeat the lists people already distrust. The curator profile tells the user who is behind each pick, which is the trust signal the M2 interviews asked for, so a Casual Browser can decide in one tap instead of cross-checking ratings sites.
 
 **Success metrics**
-- **Primary:** content searched then played, from 34% today to 45% (+11 points) within the 2-month decision window.
+- **Primary:** sessions reaching 30+ min, from 11% today to 13% (+2 points) within the 2-month decision window.
 - **Guardrail:** daily active users must not drop from current baseline.
 
 ### 2. The Details
