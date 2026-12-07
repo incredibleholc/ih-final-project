@@ -57,7 +57,7 @@
 <header>
   <div>
     <h1>StreamLine Spotlight · Now / Next / Later</h1>
-    <div class="meta">Scenario A backlog (A1–A10) · Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: content searched then played (target +45%) · Guardrail: daily active users. Click any card for rationale and details.</div>
+    <div class="meta">Scenario A backlog (A1–A10) · Engaged Casual Browsers · 6 engineers · 2-month cycle · Primary metric: sessions reaching 30+ min (baseline 11%, target +2 points) · Guardrail: daily active users. Click any card for rationale and details.</div>
   </div>
   <button class="toggle" id="themeToggle" type="button" aria-label="Toggle light or dark theme">Dark theme</button>
 </header>
@@ -76,7 +76,7 @@
 const ITEMS = [
   { id: "A1", title: "Spotlight Curated Rail", value: 5, effort: 2, quadrant: "Quick Win", bucket: "core", lane: "now",
     what: "Hand-picked homepage rail that bypasses the algorithm, for the casual-browser segment.",
-    shipDone: "Ships: rail live by week 4. Done when: content searched then played is tracked against the rail.",
+    shipDone: "Ships: rail live by week 4. Done when: sessions reaching 30+ min is tracked against the rail.",
     rationale: "Directly answers the algorithmic-rows pain in the M2 moment of misery; cheapest route to more search-then-play." },
   { id: "A4", title: "Mood-Based Entry Point (v1)", value: 5, effort: 3, quadrant: "Major Project", bucket: "core", lane: "now",
     what: "Mood picker on login with 4 moods that filter the rail.",
